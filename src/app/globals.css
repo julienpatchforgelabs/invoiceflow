@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+:root {
+  --background: #07111f;
+  --foreground: #e5eefb;
+  --paper: #fcfdff;
+  --paper-border: #d5deea;
+  --muted: #8da0ba;
+  --ink-soft: #9fb0c7;
+  --accent: #6fd3ff;
+  --accent-strong: #2fb4ee;
+  --accent-faint: #0f2136;
+  --success: #2ec49c;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-instrument-sans);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(111, 211, 255, 0.12), transparent 28%),
+    radial-gradient(circle at 85% 15%, rgba(47, 180, 238, 0.08), transparent 22%),
+    linear-gradient(180deg, #0a1425 0%, #07111f 100%);
+  color: var(--foreground);
+  font-family: var(--font-instrument-sans), sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(111, 211, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(111, 211, 255, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(180deg, black, transparent 78%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(111, 211, 255, 0.28);
+}
+
+@media print {
+  body {
+    background: white;
+  }
+
+  body::before {
+    display: none;
+  }
+
+  .print-hidden {
+    display: none !important;
+  }
+
+  .print-shell {
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  .print-preview {
+    box-shadow: none !important;
+    border: 0 !important;
+    margin: 0 !important;
+  }
+}

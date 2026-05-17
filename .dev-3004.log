@@ -1,0 +1,16 @@
+
+> invoiceflow@0.1.0 dev
+> next dev --port 3004
+
+▲ Next.js 16.2.6 (Turbopack)
+- Local:         http://localhost:3004
+- Network:       http://192.168.129.75:3004
+✓ Ready in 418ms
+Creating turbopack project {
+  dir: 'C:\\Users\\julie\\Desktop\\websites\\projects\\invoiceflow',
+  testMode: true
+}
+
+ GET / 200 in 2.0s (next.js: 1840ms, application-code: 176ms)
+ GET / 200 in 57ms (next.js: 5ms, application-code: 52ms)
+ GET / 200 in 64ms (next.js: 4ms, application-code: 60ms)

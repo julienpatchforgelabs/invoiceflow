@@ -1,0 +1,307 @@
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <RedirectErrorBoundary router={{...}}>
+      <InnerLayoutRouter url="/" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+        <SegmentViewNode type="page" pagePath="page.tsx">
+          <SegmentTrieNode>
+          <HomePage>
+            <InvoiceFlowApp>
+              <main className="print-shel...">
+                <div>
+                <div className="grid gap-6...">
+                  <section className="print-hidd...">
+                    <Card>
+                      <div className="rounded-[2...">
+                        <div>
+                        <div className="mt-5 grid ...">
+                          <Field>
+                          <Field label="Document n...">
+                            <label className="flex flex-...">
+                              <span>
+                              <Input value="INV-2025-001" onChange={function onChange}>
+                                <input
+                                  className="h-11 rounded-2xl border border-[var(--paper-border)] bg-white/90 px-4 tex..."
+                                  value="INV-2025-001"
+                                  onChange={function onChange}
+-                                 style={{caret-color:"transparent"}}
+                                >
+                          <Field>
+                          <Field label="Issue date">
+                            <label className="flex flex-...">
+                              <span>
+                              <Input type="date" value="2025-01-14" onChange={function onChange}>
+                                <input
+                                  className="h-11 rounded-2xl border border-[var(--paper-border)] bg-white/90 px-4 tex..."
+                                  type="date"
+                                  value="2025-01-14"
+                                  onChange={function onChange}
+-                                 style={{caret-color:"transparent"}}
+                                >
+                          <Field label="Due date">
+                            <label className="flex flex-...">
+                              <span>
+                              <Input type="date" value="2025-01-28" onChange={function onChange}>
+                                <input
+                                  className="h-11 rounded-2xl border border-[var(--paper-border)] bg-white/90 px-4 tex..."
+                                  type="date"
+                                  value="2025-01-28"
+                                  onChange={function onChange}
+-                                 style={{caret-color:"transparent"}}
+                                >
+                        ...
+                    <Card>
+                      <div className="rounded-[2...">
+                        <div>
+                        <div className="mt-5 grid ...">
+                          <Field label="Business name">
+                            <label className="flex flex-...">
+                              <span>
+                              <Input value="North Harb..." onChange={function onChange}>
+                                <input
+                                  className="h-11 rounded-2xl border border-[var(--paper-border)] bg-white/90 px-4 tex..."
+                                  value="North Harbour Studio"
+                                  onChange={function onChange}
+-                                 style={{caret-color:"transparent"}}
+                                >
+                          <Field label="Email">
+                            <label className="flex flex-...">
+                              <span>
+                              <Input value="accounts@n..." onChange={function onChange}>
+                                <input
+                                  className="h-11 rounded-2xl border border-[var(--paper-border)] bg-white/90 px-4 tex..."
+                                  value="accounts@northharbour.studio"
+                                  onChange={function onChange}
+-                                 style={{caret-color:"transparent"}}
+                                >
+                          <Field label="Phone">
+                            <label className="flex flex-...">
+                              <span>
+                              <Input value="+32 9 298 ..." onChange={function onChange}>
+                                <input
+                                  className="h-11 rounded-2xl border border-[var(--paper-border)] bg-white/90 px-4 tex..."
+                                  value="+32 9 298 14 62"
+                                  onChange={function onChange}
+-                                 style={{caret-color:"transparent"}}
+                                >
+                          <Field label="VAT number...">
+                            <label className="flex flex-...">
+                              <span>
+                              <Input value="BE 0742.66..." onChange={function onChange}>
+                                <input
+                                  className="h-11 rounded-2xl border border-[var(--paper-border)] bg-white/90 px-4 tex..."
+                                  value="BE 0742.661.819"
+                                  onChange={function onChange}
+-                                 style={{caret-color:"transparent"}}
+                                >
+                          <Field label="Address" hint="Use line b...">
+                            <label className="flex flex-...">
+                              <span>
+                              <Textarea value={"Lange St..."} onChange={function onChange}>
+                                <textarea
+                                  className="min-h-28 rounded-2xl border border-[var(--paper-border)] bg-white/90 px-4..."
+                                  value={"Lange Steenstraat 18\n9000 Ghent\nBelgium"}
+                                  onChange={function onChange}
+-                                 style={{caret-color:"transparent"}}
+                                >
+                              ...
+                          <Field label="Payment terms">
+                            <label className="flex flex-...">
+                              <span>
+                              <Textarea value="14 days net" onChange={function onChange}>
+                                <textarea
+                                  className="min-h-28 rounded-2xl border border-[var(--paper-border)] bg-white/90 px-4..."
+                                  value="14 days net"
+                                  onChange={function onChange}
+-                                 style={{caret-color:"transparent"}}
+                                >
+                    <Card>
+                      <div className="rounded-[2...">
+                        <div>
+                        <div className="mt-5 grid ...">
+                          <Field label="Client name" error={undefined}>
+                            <label className="flex flex-...">
+                              <span>
+                              <Input value="Annelies D..." onChange={function onChange}>
+                                <input
+                                  className="h-11 rounded-2xl border border-[var(--paper-border)] bg-white/90 px-4 tex..."
+                                  value="Annelies De Smet"
+                                  onChange={function onChange}
+-                                 style={{caret-color:"transparent"}}
+                                >
+                          <Field label="Company">
+                            <label className="flex flex-...">
+                              <span>
+                              <Input value={"March & ..."} onChange={function onChange}>
+                                <input
+                                  className="h-11 rounded-2xl border border-[var(--paper-border)] bg-white/90 px-4 tex..."
+                                  value={"March & Pine Retail"}
+                                  onChange={function onChange}
+-                                 style={{caret-color:"transparent"}}
+                                >
+                          <Field label="Email">
+                            <label className="flex flex-...">
+                              <span>
+                              <Input value="annelies@m..." onChange={function onChange}>
+                                <input
+                                  className="h-11 rounded-2xl border border-[var(--paper-border)] bg-white/90 px-4 tex..."
+                                  value="annelies@marchandpine.eu"
+                                  onChange={function onChange}
+-                                 style={{caret-color:"transparent"}}
+                                >
+                          <Field label="Address" hint="Line break...">
+                            <label className="flex flex-...">
+                              <span>
+                              <Textarea value={"Dampoort..."} onChange={function onChange}>
+                                <textarea
+                                  className="min-h-28 rounded-2xl border border-[var(--paper-border)] bg-white/90 px-4..."
+                                  value={"Dampoortstraat 44\n2000 Antwerp\nBelgium"}
+                                  onChange={function onChange}
+-                                 style={{caret-color:"transparent"}}
+                                >
+                              ...
+                    ...
+                      <div className="mt-5 space...">
+                        <div className="rounded-[2...">
+                          <div>
+                          <div className="grid gap-4...">
+                            <Field label="Description">
+                              <label className="flex flex-...">
+                                <span>
+                                <Input value="Campaign r..." onChange={function onChange}>
+                                  <input
+                                    className="h-11 rounded-2xl border border-[var(--paper-border)] bg-white/90 px-4 t..."
+                                    value="Campaign rollout coordination"
+                                    onChange={function onChange}
+-                                   style={{caret-color:"transparent"}}
+                                  >
+                            <Field label="Quantity" error={undefined}>
+                              <label className="flex flex-...">
+                                <span>
+                                <Input type="number" min="0" step="0.01" value={6} onChange={function onChange}>
+                                  <input
+                                    className="h-11 rounded-2xl border border-[var(--paper-border)] bg-white/90 px-4 t..."
+                                    type="number"
+                                    min="0"
+                                    step="0.01"
+                                    value={6}
+                                    onChange={function onChange}
+-                                   style={{caret-color:"transparent"}}
+                                  >
+                            <Field label="Unit price" error={undefined}>
+                              <label className="flex flex-...">
+                                <span>
+                                <Input type="number" min="0" step="0.01" value={95} onChange={function onChange}>
+                                  <input
+                                    className="h-11 rounded-2xl border border-[var(--paper-border)] bg-white/90 px-4 t..."
+                                    type="number"
+                                    min="0"
+                                    step="0.01"
+                                    value={95}
+                                    onChange={function onChange}
+-                                   style={{caret-color:"transparent"}}
+                                  >
+                            <Field label="VAT / tax %">
+                              <label className="flex flex-...">
+                                <span>
+                                <Input type="number" min="0" step="0.1" value={21} onChange={function onChange}>
+                                  <input
+                                    className="h-11 rounded-2xl border border-[var(--paper-border)] bg-white/90 px-4 t..."
+                                    type="number"
+                                    min="0"
+                                    step="0.1"
+                                    value={21}
+                                    onChange={function onChange}
+-                                   style={{caret-color:"transparent"}}
+                                  >
+                        <div className="rounded-[2...">
+                          <div>
+                          <div className="grid gap-4...">
+                            <Field label="Description">
+                              <label className="flex flex-...">
+                                <span>
+                                <Input value="Artwork ve..." onChange={function onChange}>
+                                  <input
+                                    className="h-11 rounded-2xl border border-[var(--paper-border)] bg-white/90 px-4 t..."
+                                    value="Artwork versioning and export package"
+                                    onChange={function onChange}
+-                                   style={{caret-color:"transparent"}}
+                                  >
+                            <Field label="Quantity" error={undefined}>
+                              <label className="flex flex-...">
+                                <span>
+                                <Input type="number" min="0" step="0.01" value={2} onChange={function onChange}>
+                                  <input
+                                    className="h-11 rounded-2xl border border-[var(--paper-border)] bg-white/90 px-4 t..."
+                                    type="number"
+                                    min="0"
+                                    step="0.01"
+                                    value={2}
+                                    onChange={function onChange}
+-                                   style={{caret-color:"transparent"}}
+                                  >
+                            <Field label="Unit price" error={undefined}>
+                              <label className="flex flex-...">
+                                <span>
+                                <Input type="number" min="0" step="0.01" value={180} onChange={function onChange}>
+                                  <input
+                                    className="h-11 rounded-2xl border border-[var(--paper-border)] bg-white/90 px-4 t..."
+                                    type="number"
+                                    min="0"
+                                    step="0.01"
+                                    value={180}
+                                    onChange={function onChange}
+-                                   style={{caret-color:"transparent"}}
+                                  >
+                            <Field label="VAT / tax %">
+                              <label className="flex flex-...">
+                                <span>
+                                <Input type="number" min="0" step="0.1" value={21} onChange={function onChange}>
+                                  <input
+                                    className="h-11 rounded-2xl border border-[var(--paper-border)] bg-white/90 px-4 t..."
+                                    type="number"
+                                    min="0"
+                                    step="0.1"
+                                    value={21}
+                                    onChange={function onChange}
+-                                   style={{caret-color:"transparent"}}
+                                  >
+                    <Card>
+                      <div className="rounded-[2...">
+                        <h2>
+                        <div className="mt-5 grid ...">
+                          <Field label="Notes">
+                            <label className="flex flex-...">
+                              <span>
+                              <Textarea value="Thank you ..." onChange={function onChange}>
+                                <textarea
+                                  className="min-h-28 rounded-2xl border border-[var(--paper-border)] bg-white/90 px-4..."
+                                  value="Thank you for the opportunity to support your Q1 campaign rollout."
+                                  onChange={function onChange}
+-                                 style={{caret-color:"transparent"}}
+                                >
+                          <Field label="Payment in...">
+                            <label className="flex flex-...">
+                              <span>
+                              <Textarea value="Please tra..." onChange={function onChange}>
+                                <textarea
+                                  className="min-h-28 rounded-2xl border border-[var(--paper-border)] bg-white/90 px-4..."
+                                  value="Please transfer to IBAN BE68 5390 0754 7034, BIC KREDBEBB. Include the invoic..."
+                                  onChange={function onChange}
+-                                 style={{caret-color:"transparent"}}
+                                >
+                    ...
+                  ...
+        ...
+      ...
+ 
